@@ -1,0 +1,1266 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EventTypes {
+  Offline
+  Online
+  Hybrid
+
+  @@map("eventTypes")
+}
+
+enum AuthType {
+  traditional
+  google
+  apple
+  amazon
+}
+
+enum UserType {
+  general
+  business
+  professional
+  commission_agent
+  broker
+  super_admin
+  admin
+  guest
+}
+
+enum SSOProvider {
+  Google
+  Apple
+  Facebook
+  Amazon
+}
+
+enum StatusType {
+  active
+  inactive
+  suspended
+}
+
+enum BusinessStatus {
+  active
+  warning
+  banned
+}
+
+enum MediaType {
+  before
+  after
+  file
+  video
+  image
+}
+
+enum MediaTypes {
+  primary_image
+  gallery_image
+  video
+}
+
+enum MediaSourceType {
+  uploaded
+  template
+}
+
+enum CategoryType {
+  BUSINESS
+  PROFESSIONAL
+  SERVICE
+  FAQ
+  EVENT
+  GIFT
+  COUPON
+  JOB
+  MEMBERSHIP
+  BLOG
+
+  @@map("CategoryType")
+}
+
+enum CategoryStatus {
+  Draft
+  Published
+  Archived
+
+  @@map("CategoryStatus")
+}
+
+enum SubcategoryStatus {
+  Draft
+  Published
+  Archived
+
+  @@map("SubcategoryStatus")
+}
+
+enum BoostStatus {
+  scheduled
+  active
+  expired
+  cancelled
+
+  @@map("boostStatus")
+}
+
+enum GiftCardUsageType {
+  ME
+  OTHERS
+}
+
+enum GiftCardType {
+  CUSTOM
+  LISTED
+}
+
+enum GiftCardStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+  BANNED
+  DELETED
+}
+
+enum GiftCardTag {
+  POPULAR
+  BEST
+}
+
+enum GiftCardPlatform {
+  VIETLIST
+  STOREFRONT
+  BOTH
+}
+
+enum PaymentMethod {
+  free
+  card
+  venue
+}
+
+enum CouponStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+  WARNING
+  BANNED
+  DELETED
+  EXPIRED
+}
+
+enum CouponTarget {
+  SERVICE
+  EVENT
+  BOTH
+}
+
+enum EventAttendanceStatus {
+  YES
+  NO
+  MAYBE
+}
+
+// Enum for adTypes, define values as per your DB enum
+enum AdTypes {
+  // example values, replace with your actual enum values
+  banner
+  sidebar
+  sponsored_event
+  popup
+  email
+  homepage
+  search_result
+  social_media
+
+  @@map("adTypes")
+}
+
+// Enum for adstatus, define values as per your DB enum
+enum AdStatus {
+  scheduled
+  active
+  rejected
+  expired
+
+  @@map("adstatus")
+}
+
+enum PlanType {
+  Basic
+  Standard
+  Elite
+}
+
+enum CompanyType {
+  SoleProprietorship
+  Partnership
+  LimitedLiabilityCompany
+  Corporation
+  NonProfit
+}
+
+enum AssetType {
+  SERVICE
+  JOB
+  EVENT
+  BLOG
+  GIFT_CARD
+  COUPON
+  MEMBERSHIP
+}
+
+model User {
+  id                    Int          @id @default(autoincrement())
+  firstName             String       @map("firstName")
+  lastName              String       @map("lastName")
+  userName              String?      @unique @map("userName")
+  email                 String       @unique
+  phoneNumber           String       @unique @map("phoneNumber")
+  passwordHash          String?      @map("passwordHash")
+  authType              AuthType     @map("authType")
+  userType              UserType     @default(general) @map("userType")
+  isEmailVerified       Boolean      @default(false) @map("isEmailVerified")
+  isPhoneNumberVerified Boolean      @default(false) @map("isPhoneNumberVerified")
+  isDeleted             Boolean      @default(false) @map("isDeleted")
+  failedLoginAttempts   Int          @default(0) @map("failedLoginAttempts")
+  ssoProvider           SSOProvider? @map("ssoProvider")
+  ssoUserId             String?      @unique @map("ssoUserId")
+  status                StatusType   @default(active)
+  createdAt             DateTime     @default(now()) @map("createdAt")
+  updatedAt             DateTime     @default(now()) @map("updatedAt")
+  createdBy             Int?         @map("createdBy")
+  updatedBy             Int?         @map("updatedBy")
+  countryCode           String?      @map("countryCode")
+
+  // Self-relations for createdBy and updatedBy
+  createdByUser    User?      @relation("CreatedBy", fields: [createdBy], references: [id])
+  updatedByUser    User?      @relation("UpdatedBy", fields: [updatedBy], references: [id])
+  createdUsers     User[]     @relation("CreatedBy")
+  updatedUsers     User[]     @relation("UpdatedBy")
+  createdCampaigns Campaign[] @relation("CampaignCreatedBy")
+  updatedCampaigns Campaign[] @relation("CampaignUpdatedBy")
+
+  // Relation to BusinessProfile (one user can have many business profiles)
+  businessProfiles BusinessProfile[] @relation("UserBusinessProfiles")
+
+  reviews             Review[]
+  reviewComments      ReviewComment[]
+  reviewAttachments   ReviewAttachment[]
+  waitingList         WaitingList[]
+  loyaltyPoints       LoyaltyPoints? // One-to-one relationship
+  loyaltyTransactions LoyaltyTransactions[] // One-to-many relationship
+  attendances         EventAttendance[]
+  bookings            Bookings[]
+  userSubscriptions   UserSubscription[]
+  userProfile         UserProfile?
+  eventRatings        EventRating[]
+  ReviewReport        ReviewReport[]
+  creditLogs          UserCreditLog[] // 👈 opposite relation
+  wishList            WishList[]
+  eventFollowers      EventFollower[]
+  eventReport         EventReports[]
+  company             BusinessUserType[]
+
+  @@map("users")
+}
+
+model BusinessProfile {
+  id            Int            @id @default(autoincrement())
+  userId        Int            @map("userId")
+  businessName  String         @map("businessName")
+  address       String
+  fax           String?
+  businessSize  String         @map("businessSize")
+  revenueReport String         @map("revenueReport")
+  isVietnamese  Boolean        @map("isVietnamese")
+  createdAt     DateTime       @default(now()) @map("createdAt")
+  updatedAt     DateTime       @map("updatedAt")
+  categoryId    Int            @map("categoryId")
+  subCategoryId Int            @map("subCategoryId")
+  banReason     String?        @map("banReason")
+  bannedAt      DateTime?      @map("bannedAt")
+  status        BusinessStatus @default(active)
+  warnedAt      DateTime?      @map("warnedAt")
+  warningReason String?        @map("warningReason")
+  companyId     Int
+
+  // Relation back to User (many BusinessProfiles belong to one User)
+  User    User             @relation(fields: [userId], references: [id], name: "UserBusinessProfiles")
+  company BusinessUserType @relation(fields: [companyId], references: [id])
+
+  // Relation to Event
+  events        Event[]         @relation("BusinessProfileEvents")
+  EventBoost    EventBoost[]
+  ReviewComment ReviewComment[]
+  creditLogs    UserCreditLog[] // 👈 opposite relation
+  campaigns     Campaign[]
+
+  @@map("business_profiles")
+}
+
+model Event {
+  id                   Int        @id @default(autoincrement())
+  businessId           Int?       @map("businessId")
+  title                String
+  seoTitle             String?    @map("seoTitle")
+  description          String
+  seoDescription       String?    @map("seoDescription")
+  timeZone             String     @map("timeZone")
+  isSingleDay          Boolean    @map("isSingleDay")
+  startDate            DateTime
+  endDate              DateTime
+  startTime            DateTime
+  endTime              DateTime
+  categoryId           Int        @map("categoryId")
+  subcategoryId        Int        @map("subcategoryId")
+  capacity             Int?
+  eventType            EventTypes @map("eventType")
+  location             String?
+  platformId           Int?       @map("platformId")
+  tags                 String[]
+  createdAt            DateTime   @default(now()) @map("createdAt")
+  updatedAt            DateTime   @default(now()) @map("updatedAt")
+  hasIssue             Boolean    @default(false) @map("hasIssue")
+  issueMessage         String?    @map("issueMessage")
+  isBanned             Boolean    @default(false) @map("isBanned")
+  banReason            String?    @map("banReason")
+  bannedAt             DateTime?  @map("bannedAt")
+  status               String     @default("draft")
+  pendingPayment       Boolean    @default(true) // <-- added field, default true on creation
+  scheduledPublishTime DateTime?  @map("scheduledPublishTime")
+
+  // Relations
+  businessProfile     BusinessProfile?      @relation(fields: [businessId], references: [id], name: "BusinessProfileEvents")
+  category            Category              @relation(fields: [categoryId], references: [id], name: "CategoryEvents")
+  subCategory         Subcategory           @relation(fields: [subcategoryId], references: [id], name: "SubcategoryEvents")
+  platformSource      PlatformSource?       @relation(fields: [platformId], references: [id], name: "PlatformEvents")
+  EventBoost          EventBoost[]
+  speakers            Speaker[]
+  tickets             Ticket[]
+  eventMedia          EventMedia[]
+  ads                 Ads[]
+  reviews             Review[]
+  WaitingList         WaitingList[]
+  loyaltyTransactions LoyaltyTransactions[]
+  attendances         EventAttendance[]
+  eventSession        EventSession[]
+  eventRatings        EventRating[]
+  creditLogs          UserCreditLog[] // 👈 opposite relation
+  wishList            WishList[]
+  eventFollowers      EventFollower[]
+  eventReport         EventReports[]
+  shares              EventShare[]
+
+  @@map("events")
+}
+
+model Category {
+  id                     Int            @id @default(autoincrement())
+  categoryName           String         @map("categoryName")
+  categoryType           CategoryType   @map("categoryType")
+  createdBy              Int            @map("createdBy")
+  lastEdited             DateTime?      @map("lastEdited")
+  status                 CategoryStatus @default(Draft)
+  isDeleted              Boolean        @default(false) @map("isDeleted")
+  createdAt              DateTime       @default(now()) @map("createdAt")
+  updatedAt              DateTime       @map("updatedAt")
+  engagementCount        Int            @default(0) @map("engagementCount")
+  scheduledPublishAt     DateTime?      @map("scheduledPublishAt")
+  communityGuidelinesUrl String?        @map("communityGuidelinesUrl")
+  descriptionUrl         String?        @map("descriptionUrl")
+
+  // Back-relation field for events in this category
+  events Event[] @relation("CategoryEvents")
+
+  // Back-relation field for subcategories
+  subcategories Subcategory[]
+
+  @@map("categories")
+}
+
+model Subcategory {
+  id                 Int               @id @default(autoincrement())
+  subcategoryName    String            @map("subcategoryName")
+  status             SubcategoryStatus @default(Draft)
+  categoryId         Int               @map("categoryId")
+  isDeleted          Boolean           @default(false) @map("isDeleted")
+  createdAt          DateTime          @default(now()) @map("createdAt")
+  updatedAt          DateTime?         @map("updatedAt")
+  engagementCount    Int               @default(0) @map("engagementCount")
+  scheduledPublishAt DateTime?         @map("scheduledPublishAt")
+  descriptionUrl     String?           @map("descriptionUrl")
+
+  Category Category @relation(fields: [categoryId], references: [id])
+
+  // Back-relation field for events in this subcategory
+  events Event[] @relation("SubcategoryEvents")
+
+  @@index([subcategoryName, categoryId], name: "subcategories_subcategoryName_categoryId_idx")
+  @@map("subcategories")
+}
+
+model PlatformSource {
+  id             Int      @id @default(autoincrement())
+  sourceName     String   @unique @map("sourceName")
+  slug           String   @unique
+  createdAt      DateTime @default(now()) @map("createdAt")
+  updatedAt      DateTime @default(now()) @map("updatedAt")
+  isMainPlatform Boolean  @default(false) @map("isMainPlatform")
+
+  // Back-relation field for events in this subcategory
+  events Event[] @relation("PlatformEvents")
+  assets Asset[]
+
+  @@map("platform_sources")
+}
+
+model EventBoost {
+  id             Int         @id @default(autoincrement())
+  eventId        Int? // nullable foreign key to Event
+  createdBy      Int? // nullable foreign key to BusinessProfile
+  boostSlotId    Int // foreign key to BoostSlot (new)
+  durationHours  Int
+  boostStart     DateTime
+  boostEnd       DateTime
+  creditDeducted Float       @default(0.0)
+  status         BoostStatus @default(scheduled)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @default(now())
+
+  // Relations
+  event            Event?           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdByProfile BusinessProfile? @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  boostSlot        BoostSlot        @relation(fields: [boostSlotId], references: [id])
+
+  @@map("event_boosts")
+}
+
+model UserTypes {
+  id          String   @id @default(uuid()) // or @default(dbgenerated("gen_random_uuid()")) if using PostgreSQL
+  name        String   @unique @db.VarChar(50)
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @map("updated_at")
+
+  userCredits UserCredits[]
+
+  @@map("user_types")
+}
+
+model UserCredits {
+  id                   Int      @id @default(autoincrement())
+  userId               Int      @unique @map("user_id")
+  userTypeId           String   @map("user_type_id")
+  creditBalance        Int      @default(0) @map("credit_balance")
+  pendingCredits       Int      @default(0) @map("pending_credits")
+  totalCreditsReceived Int      @default(0) @map("total_credits_received")
+  totalCreditsSpent    Int      @default(0) @map("total_credits_spent")
+  totalCreditsExpired  Int      @default(0) @map("total_credits_expired")
+  totalCreditsRefunded Int      @default(0) @map("total_credits_refunded")
+  lastUpdated          DateTime @default(now()) @map("last_updated")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  userType   UserTypes       @relation(fields: [userTypeId], references: [id])
+  creditLogs UserCreditLog[]
+
+  @@map("user_credits")
+}
+
+model UserCreditLog {
+  id                Int      @id @default(autoincrement())
+  userCreditId      Int
+  userId            Int
+  businessId        Int
+  action            String   @db.VarChar(50)
+  description       String?  @db.Text
+  creditDeducted    Int
+  eventId           Int?
+  referenceType     String?  @db.VarChar(50)
+  isSystemGenerated Boolean  @default(false)
+  createdAt         DateTime @default(now())
+
+  userCredit UserCredits     @relation(fields: [userCreditId], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business   BusinessProfile @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  event      Event?          @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@map("user_credit_logs")
+}
+
+model Speaker {
+  id               Int       @id @default(autoincrement())
+  eventId          Int
+  speakerName      String
+  speakerBio       String?
+  speakerTitle     String?
+  sessionDate      DateTime?
+  sessionStartTime DateTime?
+  sessionEndTime   DateTime?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@map("speakers")
+}
+
+model Ticket {
+  id      Int   @id @default(autoincrement())
+  eventId Int
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  // Ticket Details
+  totalTickets   Int
+  pricePerTicket Decimal @db.Decimal(10, 2)
+
+  // Ticket Availability
+  startDate DateTime? @db.Date
+  startTime DateTime? @db.Time
+  endDate   DateTime? @db.Date
+  endTime   DateTime? @db.Time
+
+  // Credit Points for Ticket Purchase
+  isCreditPointsEnabled Boolean  @default(false)
+  pointConversionRate   Decimal? @db.Decimal(10, 4)
+  pointsEarnedPerTicket Int?
+  minPointsToRedeem     Int?
+
+  // Waiting List
+  isWaitingListEnabled   Boolean  @default(false)
+  maxWaitingListCapacity Int?
+  maxCredit              Decimal? @db.Decimal(10, 2)
+  waitingListTerms       String?
+
+  // First-Time Customer Discount
+  isFirstTimeDiscountEnabled Boolean  @default(false)
+  firstTimeDiscountType      String?  @db.VarChar(20)
+  firstTimeDiscountValue     Decimal? @db.Decimal(10, 2)
+
+  // Flash Sale
+  isFlashSaleEnabled     Boolean   @default(false)
+  flashSaleDiscountType  String?   @db.VarChar(20)
+  flashSaleDiscountValue Decimal?  @db.Decimal(10, 2)
+  flashSaleStartDateTime DateTime?
+  flashSaleEndDateTime   DateTime?
+  flashSaleTicketLimit   Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings Bookings[]
+
+  @@map("tickets")
+}
+
+model EventMedia {
+  id           Int             @id @default(autoincrement())
+  eventId      Int?
+  mediaType    MediaTypes
+  sourceType   MediaSourceType
+  url          String
+  thumbnailUrl String?
+  mediaFormat  String?
+  altText      String?
+  isPrimary    Boolean         @default(false)
+  isVideo      Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @default(now())
+
+  event Event? @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@map("event_media")
+}
+
+model BoostSlot {
+  id         Int      @id @default(autoincrement())
+  duration   Int
+  creditCost Int      @default(0)
+  isDeleted  Boolean  @default(false)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  eventBoosts EventBoost[]
+
+  @@map("boost_slots")
+}
+
+model Ads {
+  id              Int       @id @default(autoincrement())
+  eventId         Int? // foreign key to event (optional)
+  type            AdTypes? // enum type for adTypes (nullable if your DB allows)
+  location        String? // varchar, nullable
+  startDate       DateTime? // date, nullable
+  endDate         DateTime? // date, nullable
+  createdBy       Int // FK to business_profiles.id
+  slotNumber      Int // 1 to 5 (enforced by app/DB check constraint)
+  imageUrl        String // NOT NULL
+  imageAltText    String? // nullable
+  description     String? // nullable text
+  status          AdStatus  @default(scheduled)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
+  rejectionReason String? // nullable text
+
+  // Relations
+  event Event? @relation(fields: [eventId], references: [id])
+
+  @@map("ads") // <--- add this line to specify the exact DB table name
+}
+
+model Bookings {
+  id            Int           @id @default(autoincrement())
+  ticketId      Int
+  userId        Int?
+  quantity      Int
+  status        String        @default("confirmed")
+  paymentMethod PaymentMethod // ENUM
+  bookedAt      DateTime      @default(now())
+  updatedAt     DateTime      @default(now())
+  amountPaid    Decimal
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id]) // <-- Add this line
+
+  @@map("event_bookings")
+}
+
+model Review {
+  id             Int       @id @default(autoincrement())
+  eventId        Int
+  userId         Int
+  content        String
+  createdAt      DateTime  @default(now())
+  isFlagged      Boolean   @default(false)
+  isDeleted      Boolean   @default(false)
+  flaggedAt      DateTime?
+  moderatedAt    DateTime?
+  moderationNote String?
+
+  event   Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user    User            @relation(fields: [userId], references: [id])
+  replies ReviewComment[] @relation("ReviewComments")
+  reports ReviewReport[]
+
+  @@map("reviews")
+}
+
+model ReviewComment {
+  id         Int      @id @default(autoincrement())
+  reviewId   Int
+  userId     Int
+  businessId Int
+  comment    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  review      Review             @relation("ReviewComments", fields: [reviewId], references: [id])
+  user        User               @relation(fields: [userId], references: [id])
+  business    BusinessProfile    @relation(fields: [businessId], references: [id])
+  attachments ReviewAttachment[]
+
+  @@map("review_comments")
+}
+
+model ReviewAttachment {
+  id           Int      @id @default(autoincrement())
+  commentId    Int
+  userId       Int
+  fileName     String
+  originalName String
+  fileUrl      String
+  fileType     String
+  fileSize     Int
+  createdAt    DateTime @default(now())
+
+  comment ReviewComment @relation(fields: [commentId], references: [id])
+  user    User          @relation(fields: [userId], references: [id])
+
+  @@map("review_attachments")
+}
+
+model EventRating {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  userId    Int
+  rating    Float // Numeric with decimals (e.g. 4.5)
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@map("event_ratings")
+}
+
+model ReviewReport {
+  id             Int      @id @default(autoincrement())
+  reviewId       Int
+  userId         Int // ✅ changed from BigInt to Int
+  reason         String?
+  additionalNote String?
+  createdAt      DateTime @default(now())
+
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@unique([reviewId, userId])
+  @@map("review_reports")
+}
+
+model WaitingList {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  eventId    Int
+  joinedAt   DateTime  @default(now())
+  notifiedAt DateTime?
+  status     String    @default("waiting") // waiting | notified | removed
+  notes      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  // Relations
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@map("waiting_list")
+}
+
+model LoyaltyPoints {
+  id              Int      @id @default(autoincrement())
+  userId          Int      @unique
+  totalPoints     Int      @default(0)
+  availablePoints Int      @default(0)
+  lastUpdated     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("loyalty_points")
+}
+
+model LoyaltyTransactions {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  eventId   Int?
+  action    String    @db.VarChar(50) // 'earn', 'redeem', 'expire'
+  points    Int
+  source    String    @db.VarChar(50) // 'booking', 'review', 'referral'
+  remarks   String?
+  earnedAt  DateTime  @default(now())
+  expiresAt DateTime?
+
+  user  User   @relation(fields: [userId], references: [id])
+  event Event? @relation(fields: [eventId], references: [id])
+
+  @@map("loyalty_transactions")
+}
+
+model EventCreditCost {
+  id         Int      @id @default(autoincrement())
+  action     String   @unique
+  creditCost Int
+  isActive   Boolean  @default(true)
+  isDeleted  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("event_credit_costs")
+}
+
+model UserGiftCard {
+  id                    BigInt            @id @default(autoincrement())
+  uniqueId              String
+  userId                Int
+  giftCardId            BigInt?           @db.BigInt
+  giftCardConfigImageId BigInt?           @db.BigInt
+  type                  GiftCardType
+  image                 String?
+  title                 String
+  desc                  String?
+  recipientEmail        String
+  isGuest               Boolean           @default(false)
+  recipientName         String
+  from                  String
+  message               String?
+  deliveryTime          DateTime?         @db.Timestamp(3)
+  value                 Float
+  quantity              Int               @default(1)
+  for                   GiftCardUsageType
+  expiredAt             DateTime?         @db.Timestamp(3)
+  createdAt             DateTime          @default(now()) @db.Timestamp(3)
+  isTAndCApplied        Boolean           @default(false)
+
+  // Foreign key relations with explicit relation names
+  giftCardConfigImage GiftCardConfigImage? @relation(fields: [giftCardConfigImageId], references: [id], onUpdate: Cascade, onDelete: SetNull, name: "UserGiftCardToGiftCardConfigImage")
+  giftCard            GiftCard?            @relation(fields: [giftCardId], references: [id], onUpdate: Cascade, onDelete: SetNull, name: "UserGiftCardToGiftCard")
+  usages              UserGiftCardUsage[]  @relation("UserGiftCardUsages")
+
+  @@index([giftCardConfigImageId], map: "idx_userGiftCard_giftCardConfigImageId")
+  @@index([giftCardId], map: "idx_userGiftCard_giftCardId")
+  @@map("user_gift_cards")
+}
+
+model GiftCardConfigImage {
+  id               BigInt   @id @default(autoincrement())
+  giftCardConfigId BigInt
+  imageUrl         String
+  createdAt        DateTime @default(now())
+
+  // Relation back to GiftCardConfig, explicit name
+  giftCardConfig GiftCardConfig @relation(fields: [giftCardConfigId], references: [id], onUpdate: Cascade, onDelete: Restrict, name: "GiftCardConfigToGiftCardConfigImage")
+
+  // Back-relations to UserGiftCard and GiftCard, matching names
+  userGiftCards UserGiftCard[] @relation("UserGiftCardToGiftCardConfigImage")
+  giftCards     GiftCard[]     @relation("GiftCardToGiftCardConfigImage")
+
+  @@map("gift_card_config_images")
+}
+
+model GiftCard {
+  id                    BigInt           @id @default(autoincrement())
+  giftCardCategoryId    BigInt
+  giftCardConfigImageId BigInt
+  businessId            BigInt
+  title                 String
+  desc                  String?
+  minAmount             Float
+  maxAmount             Float
+  status                GiftCardStatus   @default(DRAFT)
+  scheduledAt           DateTime?        @db.Timestamp(3)
+  createdPersonUserType String?
+  createdBy             BigInt
+  updatedBy             BigInt?
+  validity              Int
+  tag                   GiftCardTag?
+  createdAt             DateTime         @default(now()) @db.Timestamp(3)
+  updatedAt             DateTime         @db.Timestamp(3)
+  giftCardConfigId      BigInt?
+  termsConditionsDocs   String?
+  platform              GiftCardPlatform @default(VIETLIST)
+  groupId               BigInt?
+  subscriptionId        BigInt?
+  publishedAt           DateTime?        @db.Timestamp(3)
+  isForEliteUser        Boolean          @default(false)
+
+  giftCardCategory    GiftCardCategory    @relation(fields: [giftCardCategoryId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  giftCardConfigImage GiftCardConfigImage @relation(fields: [giftCardConfigImageId], references: [id], onUpdate: Cascade, onDelete: Restrict, name: "GiftCardToGiftCardConfigImage")
+  giftCardConfig      GiftCardConfig?     @relation(fields: [giftCardConfigId], references: [id], onUpdate: Cascade, onDelete: SetNull, name: "GiftCardConfigToGiftCard")
+  userGiftCards       UserGiftCard[]      @relation("UserGiftCardToGiftCard")
+
+  @@map("gift_cards")
+}
+
+model GiftCardConfig {
+  id                 BigInt   @id @default(autoincrement())
+  giftCardCategoryId BigInt
+  createdBy          BigInt
+  createdAt          DateTime @default(now()) @db.Timestamp(3)
+
+  giftCardCategory     GiftCardCategory      @relation(fields: [giftCardCategoryId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  giftCardConfigImages GiftCardConfigImage[] @relation("GiftCardConfigToGiftCardConfigImage")
+  giftCards            GiftCard[]            @relation("GiftCardConfigToGiftCard")
+
+  @@map("gift_card_configs")
+}
+
+model GiftCardCategory {
+  id        BigInt   @id @default(autoincrement())
+  title     String
+  desc      String?  @map("desc")
+  createdBy BigInt
+  updatedBy BigInt?
+  status    Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamp(3)
+  updatedAt DateTime @db.Timestamp(3)
+
+  giftCardConfigs GiftCardConfig[]
+  giftCards       GiftCard[]
+
+  @@map("gift_card_categories")
+}
+
+model Coupon {
+  id               BigInt       @id @default(autoincrement())
+  categoryId       BigInt?
+  subCategoryId    BigInt?
+  subscriptionId   BigInt?
+  couponId         String       @unique
+  title            String
+  desc             String?
+  usageLimit       Int?
+  redeemedCount    Int          @default(0)
+  status           CouponStatus @default(DRAFT)
+  scheduledAt      DateTime?
+  tag              String?
+  isForEliteUser   Boolean      @default(false)
+  termsAndCondURL  String?
+  publicVisibility Boolean      @default(true)
+  createdBy        BigInt
+  updatedBy        BigInt?
+  expiredAt        DateTime?
+  location         String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime
+  platformId       BigInt?
+  publishedAt      DateTime?
+  couponTarget     CouponTarget @default(SERVICE)
+  image            String?
+
+  userCouponUsages UserCouponUsage[]
+
+  @@index([categoryId])
+  @@index([subCategoryId])
+  @@index([subscriptionId])
+  @@index([platformId])
+  @@index([status])
+  @@index([status, publicVisibility])
+  @@index([createdAt])
+  @@index([expiredAt])
+}
+
+model UserSubscription {
+  id                 BigInt    @id @default(autoincrement()) @map("id")
+  userId             Int       @map("userId")
+  planId             BigInt    @map("planId")
+  paymentId          String?   @map("paymentId")
+  status             String    @map("status")
+  startDate          DateTime  @map("startDate")
+  endDate            DateTime? @map("endDate")
+  billingCycleAnchor DateTime  @map("billingCycleAnchor")
+  isAutoRenew        Boolean   @default(true) @map("isAutoRenew")
+  cancellationDate   DateTime? @map("cancellationDate")
+  createdAt          DateTime  @default(now()) @map("createdAt")
+  updatedAt          DateTime  @default(now()) @updatedAt @map("updatedAt")
+
+  // Relation to SubscriptionPlan model
+  subscriptionPlan SubscriptionPlan @relation(fields: [planId], references: [id])
+  user             User             @relation(fields: [userId], references: [id])
+
+  @@index([billingCycleAnchor], name: "idx_billing_cycle_anchor")
+  @@index([endDate], name: "idx_subscription_end_date")
+  @@index([paymentId], name: "idx_user_subscriptions_payment_id")
+  @@index([status], name: "idx_user_subscriptions_status")
+  @@index([userId], name: "idx_user_subscriptions_user_id")
+  @@index([isAutoRenew], name: "user_subscriptions_isAutoRenew_idx")
+  @@index([planId, status], name: "user_subscriptions_planId_status_idx")
+  @@index([startDate], name: "user_subscriptions_startDate_idx")
+  @@index([userId, status], name: "user_subscriptions_userId_status_idx")
+  @@map("user_subscriptions")
+}
+
+model SubscriptionPlan {
+  id                     BigInt    @id @default(autoincrement()) @map("id")
+  planName               String    @map("planName")
+  userType               String    @map("userType")
+  planType               PlanType  @map("planType")
+  uniqueIdentifier       String?   @map("uniqueIdentifier") @db.Uuid
+  billingCycle           String    @map("billingCycle")
+  price                  Decimal   @map("price") @db.Decimal(10, 2)
+  isPaid                 Boolean   @default(true) @map("isPaid")
+  description            String?   @map("description")
+  freeTrialEnabled       Boolean   @default(false) @map("freeTrialEnabled")
+  freeTrialDuration      Int?      @map("freeTrialDuration")
+  freeTrialDurationType  String?   @map("freeTrialDurationType")
+  customDiscountEnabled  Boolean   @default(false) @map("customDiscountEnabled")
+  customDiscountDuration Int?      @map("customDiscountDuration")
+  customDiscountPercent  Decimal?  @map("customDiscountPercent") @db.Decimal(5, 2)
+  yearlyDiscountEnabled  Boolean   @default(false) @map("yearlyDiscountEnabled")
+  yearlyDiscountPercent  Decimal?  @map("yearlyDiscountPercent") @db.Decimal(5, 2)
+  termsAndConditions     String?   @map("termsAndConditions")
+  status                 String    @default("draft") @map("status")
+  publishedAt            DateTime? @map("publishedAt")
+  scheduledPublishAt     DateTime? @map("scheduledPublishAt")
+  isActive               Boolean   @default(true) @map("isActive")
+  createdAt              DateTime  @default(now()) @map("createdAt")
+  updatedAt              DateTime  @default(now()) @updatedAt @map("updatedAt")
+  platformId             BigInt    @map("platformId")
+  isMostValuable         Boolean   @default(false) @map("isMostValuable")
+  stripePriceIdMonthly   String?   @map("stripePriceIdMonthly")
+  stripePriceIdYearly    String?   @map("stripePriceIdYearly")
+
+  // Relation back to UserSubscription
+  userSubscriptions UserSubscription[]
+
+  @@index([isActive], name: "subscription_plans_isActive_idx")
+  @@index([planName], name: "subscription_plans_planName_idx")
+  @@index([platformId], name: "subscription_plans_platformId_idx")
+  @@index([status], name: "subscription_plans_status_idx")
+  @@index([userType, billingCycle], name: "subscription_plans_userType_billingCycle_idx")
+  @@map("subscription_plans")
+}
+
+model UserCouponUsage {
+  id              BigInt   @id @default(autoincrement())
+  couponId        BigInt
+  userId          BigInt
+  businessId      BigInt?
+  serviceId       BigInt?
+  redeemedAt      DateTime @default(now())
+  originalPrice   Decimal  @default(0)
+  discountPercent Decimal  @default(0)
+  discountAmount  Decimal  @default(0)
+  finalPrice      Decimal  @default(0)
+  bookingId       BigInt?
+
+  coupon Coupon @relation(fields: [couponId], references: [id])
+  // Optionally: user, business, service, booking relations if defined
+}
+
+model UserGiftCardUsage {
+  id             BigInt   @id @default(autoincrement())
+  userGiftCardId BigInt
+  usedByEmail    String
+  amountUsed     Float
+  businessId     BigInt? // optional, nullable
+  serviceId      BigInt? // optional, nullable
+  usedAt         DateTime @default(now())
+
+  userGiftCard UserGiftCard @relation(fields: [userGiftCardId], references: [id], name: "UserGiftCardUsages")
+
+  @@index([userGiftCardId])
+  @@index([businessId])
+  @@index([serviceId])
+}
+
+model EventAttendance {
+  id        Int                   @id @default(autoincrement())
+  eventId   Int // Changed from BigInt → Int
+  userId    Int // Changed from BigInt → Int
+  status    EventAttendanceStatus
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @updatedAt
+
+  // Relations
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@map("event_attendance")
+}
+
+model EventSession {
+  id               Int       @id @default(autoincrement())
+  eventId          Int       @map("eventId")
+  sessionDate      DateTime  @map("sessionDate")
+  sessionStartTime DateTime? @map("sessionStartTime")
+  sessionEndTime   DateTime? @map("sessionEndTime")
+
+  createdAt DateTime @default(now()) @map("createdAt")
+  updatedAt DateTime @updatedAt @map("updatedAt")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, sessionDate], name: "unique_event_session_date")
+  @@map("event_sessions")
+}
+
+model UserProfile {
+  id             Int       @id @default(autoincrement())
+  userId         Int       @unique
+  profilePicture String?   @db.VarChar(1024)
+  address        String?   @db.Text
+  dateOfBirth    DateTime?
+  country        String?   @db.VarChar(20)
+  city           String?   @db.VarChar(20)
+  state          String?   @db.VarChar(20)
+  zipCode        String?   @db.VarChar(10)
+  timezone       String?   @db.VarChar(50)
+  isVerified     Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  bio            String?   @db.Text
+  gender         String?   @db.VarChar(10)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId], name: "user_profiles_userId_idx")
+  @@map("user_profiles")
+}
+
+model WishList {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  eventId   Int
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@map("wish_list")
+}
+
+model EventFollower {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  eventId   Int
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@map("event_followers") // Optional: maps Prisma model to actual table name
+}
+
+model EventReports {
+  id             Int       @id @default(autoincrement())
+  eventId        Int
+  userId         Int
+  reason         String
+  additionalNote String?
+  createdAt      DateTime  @default(now())
+  // Admin action
+  isReviewed     Boolean   @default(false)
+  reviewedBy     Int? // Admin userId
+  reviewedAt     DateTime?
+  actionTaken    String? // "banned", "hidden", "dismissed", etc.
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@map("event_reports")
+}
+
+model BusinessUserType {
+  id                        Int         @id @default(autoincrement())
+  userId                    Int
+  type                      CompanyType @default(SoleProprietorship)
+  allFileValidationsSuccess Boolean     @default(false)
+
+  user             User              @relation(fields: [userId], references: [id])
+  businessProfiles BusinessProfile[] // 👈 one-to-many from BusinessUserType to BusinessProfile
+
+  @@unique([userId])
+  @@map("business_user_type")
+}
+
+model EventShare {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  shareCode String   @unique @db.VarChar(16)
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@map("event_shares")
+}
+
+model Campaign {
+  id           Int       @id @default(autoincrement())
+  businessId   Int
+  title        String
+  description  String? // nullable
+  status       String    @default("draft")
+  startedAt    DateTime? @db.Timestamptz(6)
+  pausedAt     DateTime? @db.Timestamptz(6)
+  completedAt  DateTime? @db.Timestamptz(6)
+  rejectedAt   DateTime? @db.Timestamptz(6)
+  bannedAt     DateTime? @db.Timestamptz(6)
+  bannedReason String? // nullable
+  totalCost    Decimal   @default(0.00) @db.Decimal(12, 2)
+  createdBy    Int?
+  updatedBy    Int?
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime  @default(now()) @db.Timestamptz(6)
+  isDeleted    Boolean   @default(false)
+
+  // Relations
+  business      BusinessProfile @relation(fields: [businessId], references: [id])
+  createdByUser User?           @relation("CampaignCreatedBy", fields: [createdBy], references: [id])
+  updatedByUser User?           @relation("CampaignUpdatedBy", fields: [updatedBy], references: [id])
+  assets        Asset[]
+
+  @@map("campaigns")
+}
+
+model Asset {
+  id            Int       @id @default(autoincrement())
+  campaignId    Int
+  platformId    Int
+  adSpaceId     Int
+  slotId        Int
+  assetType     AssetType
+  mediaType     String
+  creditUsed    Decimal   @db.Decimal(12, 2)
+  durationStart DateTime  @db.Timestamptz(6) // UTC-aware
+  durationEnd   DateTime  @db.Timestamptz(6) // UTC-aware
+  ctaLink       String?
+  tags          String[]  @default([])
+  mediaDesktop  String?
+  mediaTablet   String?
+  mediaMobile   String?
+  mediaVideo    String?
+  createdAt     DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime  @default(now()) @db.Timestamptz(6)
+
+  // Relations
+  campaign Campaign       @relation(fields: [campaignId], references: [id])
+  platform PlatformSource @relation(fields: [platformId], references: [id])
+  adSpace  AdSpace        @relation(fields: [adSpaceId], references: [id])
+  slot     AssetSlot      @relation(fields: [slotId], references: [id])
+
+  @@index([campaignId])
+  @@index([platformId])
+  @@index([adSpaceId])
+  @@index([slotId])
+  @@index([durationStart, durationEnd])
+  @@map("assets")
+}
+
+model AdSpace {
+  id           Int      @id @default(autoincrement())
+  name         String
+  description  String?
+  pageUrl      String?
+  pageLocation String
+  section      String
+  dimensions   String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  platformId   Int
+
+  // Relations
+  assets Asset[]
+
+  @@unique([pageLocation, section, platformId], name: "ad_spaces_pageLocation_section_platformId_key")
+  @@map("ad_spaces")
+}
+
+model AdsTag {
+  id        BigInt   @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+}
+
+model AssetSlot {
+  id         Int      @id @default(autoincrement())
+  duration   Int
+  creditCost Decimal  @db.Decimal(10, 2)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now())
+  isDeleted  Boolean  @default(false)
+  isActive   Boolean  @default(true)
+
+  assets Asset[]
+
+  @@map("asset_slots") // Maps to the actual table name in PostgreSQL
+}

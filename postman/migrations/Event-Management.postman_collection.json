@@ -1,0 +1,2038 @@
+{
+	"info": {
+		"_postman_id": "45a2b9f2-512d-4b75-90a7-1fcf91f6e261",
+		"name": "Event-Management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24476931"
+	},
+	"item": [
+		{
+			"name": "BUSINESS USER",
+			"item": [
+				{
+					"name": "Events",
+					"item": [
+						{
+							"name": "Create an Event",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"businessId\": 70,\n  \"title\": \"FutureTech Robotics & AI Conference 2025\",\n  \"seoTitle\": \"futuretech-robotics-ai-conference-2025\",\n  \"description\": \"Delve into the next generation of robotics and AI innovation with global leaders at the FutureTech Conference.\",\n  \"seoDescription\": \"Discover the technologies redefining automation and intelligence at the FutureTech Robotics & AI Conference 2025.\",\n  \"timeZone\": \"America/New_York\",\n  \"isSingleDay\": true,\n  \"startDate\": \"2025-09-15T00:00:00.000Z\",\n  \"endDate\": \"2025-09-15T00:00:00.000Z\",\n  \"startTime\": \"2025-09-15T10:00:00.000Z\",\n  \"endTime\": \"2025-09-15T16:00:00.000Z\",\n  \"categoryId\": 1,\n  \"subcategoryId\": 1,\n  \"capacity\": 50,\n  \"eventType\": \"Hybrid\",\n  \"location\": \"New York Convention Center\",\n  \"platformId\": 1,\n  \"tags\": [\n    \"FutureTech\",\n    \"AI Conference\",\n    \"Robotics Trends\"\n  ]\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update an Event",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\": 33,\n    \"businessId\": 45,\n    \"title\": \"FutureTech Robotics & AI Conference 2025\",\n    \"seoTitle\": \"futuretech-robotics-ai-conference-2025\",\n    \"description\": \"Delve into the next generation of robotics and AI innovation with global leaders at the FutureTech Conference.\",\n    \"seoDescription\": \"Discover the technologies redefining automation and intelligence at the FutureTech Robotics & AI Conference 2025.\",\n    \"timeZone\": \"America/New_York\",\n    \"isSingleDay\": true,\n    \"startDate\": \"2025-09-15T00:00:00.000Z\",\n    \"endDate\": \"2025-09-15T00:00:00.000Z\",\n    \"startTime\": \"2025-09-15T10:00:00.000Z\",\n    \"endTime\": \"2025-09-15T16:00:00.000Z\",\n    \"categoryId\": 1,\n    \"subcategoryId\": 1,\n    \"capacity\": 40,\n    \"eventType\": \"Hybrid\",\n    \"location\": \"New York Convention Center\",\n    \"platformId\": 1,\n    \"tags\": [\n        \"FutureTech\",\n        \"AI Conference\",\n        \"Robotics Trends\"\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Schedule & Publish an Event",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"eventId\": 70,\n    \"tickets\": {\n        \"totalTickets\": 20,\n        \"pricePerTicket\": 25.00,\n        \"startDate\": \"2025-06-01\",\n        \"startTime\": \"10:00:00\",\n        \"endDate\": \"2025-06-02\",\n        \"endTime\": \"18:00:00\",\n        \"isCreditPointsEnabled\": true,\n        \"pointConversionRate\": 0.0100,\n        \"pointsEarnedPerTicket\": 50,\n        \"minPointsToRedeem\": 100,\n        \"isWaitingListEnabled\": true,\n        \"maxWaitingListCapacity\": 20,\n        \"maxCredit\": 50.00,\n        \"waitingListTerms\": \"Terms for waitlist...\",\n        \"isFirstTimeDiscountEnabled\": true,\n        \"firstTimeDiscountType\": \"percentage\",\n        \"firstTimeDiscountValue\": 10.00,\n        \"isFlashSaleEnabled\": true,\n        \"flashSaleDiscountType\": \"flat\",\n        \"flashSaleDiscountValue\": 5.00,\n        \"flashSaleStartDateTime\": \"2025-05-30T10:00:00Z\",\n        \"flashSaleEndDateTime\": \"2025-05-30T18:00:00Z\",\n        \"flashSaleTicketLimit\": 10\n    },\n    \"publishAction\": \"scheduled\",\n    \"scheduledPublishTime\": \"2025-08-01T12:00:00Z\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/publish-options",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"publish-options"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Only Publish an Event",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"eventId\": 7,\n    \"tickets\": {\n        \"totalTickets\": 20,\n        \"pricePerTicket\": 25.00,\n        \"startDate\": \"2025-06-01\",\n        \"startTime\": \"10:00:00\",\n        \"endDate\": \"2025-06-02\",\n        \"endTime\": \"18:00:00\",\n        \"isCreditPointsEnabled\": true,\n        \"pointConversionRate\": 0.0100,\n        \"pointsEarnedPerTicket\": 50,\n        \"minPointsToRedeem\": 100,\n        \"isWaitingListEnabled\": true,\n        \"maxWaitingListCapacity\": 20,\n        \"maxCredit\": 50.00,\n        \"waitingListTerms\": \"Terms for waitlist...\",\n        \"isFirstTimeDiscountEnabled\": true,\n        \"firstTimeDiscountType\": \"percentage\",\n        \"firstTimeDiscountValue\": 10.00,\n        \"isFlashSaleEnabled\": true,\n        \"flashSaleDiscountType\": \"flat\",\n        \"flashSaleDiscountValue\": 5.00,\n        \"flashSaleStartDateTime\": \"2025-05-30T10:00:00Z\",\n        \"flashSaleEndDateTime\": \"2025-05-30T18:00:00Z\",\n        \"flashSaleTicketLimit\": 10\n    },\n    \"publishAction\": \"published\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/publish-options",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"publish-options"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Fetch Event Details With Sales Metrics",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/1/details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"1",
+										"details"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Business Dashboard Events",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events?page=1&limit=10&tab=ongoing&minDuration=2mins&maxDuration=800hrs&minPrice=20&maxPrice=30&search=smart&platform=1&eventNameSort=asc",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "tab",
+											"value": "ongoing"
+										},
+										{
+											"key": "minDuration",
+											"value": "2mins"
+										},
+										{
+											"key": "maxDuration",
+											"value": "800hrs"
+										},
+										{
+											"key": "minPrice",
+											"value": "20"
+										},
+										{
+											"key": "maxPrice",
+											"value": "30"
+										},
+										{
+											"key": "search",
+											"value": "smart"
+										},
+										{
+											"key": "platform",
+											"value": "1"
+										},
+										{
+											"key": "eventNameSort",
+											"value": "asc"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Dashboard Metrics",
+					"item": [
+						{
+							"name": "Get Metrics Dashboard",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/70/metrics",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"70",
+										"metrics"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Categories & Subcategories",
+					"item": [
+						{
+							"name": "Get Business Categories With Subcategories",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8001/api/v1/event-management/business/categories/detailed",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8001",
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"categories",
+										"detailed"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Participants",
+					"item": [
+						{
+							"name": "Get Participants",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/70/audience?type=participants&page=1&limit=10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"70",
+										"audience"
+									],
+									"query": [
+										{
+											"key": "type",
+											"value": "participants"
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Waiting Participants",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/70/audience?type=waiting&page=1&limit=10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"70",
+										"audience"
+									],
+									"query": [
+										{
+											"key": "type",
+											"value": "waiting"
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Reviews, Comments With  Text & Attachments",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/70/audience?type=reviews&page=1&limit=10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"70",
+										"audience"
+									],
+									"query": [
+										{
+											"key": "type",
+											"value": "reviews"
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Reported Reviews",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/70/audience?type=reports&page=1&limit=10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"70",
+										"audience"
+									],
+									"query": [
+										{
+											"key": "type",
+											"value": "reports"
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Business Profiles",
+					"item": [
+						{
+							"name": "Get Business Names",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/names",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"names"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Speakers",
+					"item": [
+						{
+							"name": "Create Speakers",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"eventId\": 70,\n  \"speakerName\": \"Dr. Jane Smith\",\n  \"speakerBio\": \"Expert in AI and Machine Learning.\",\n  \"speakerTitle\": \"Chief Data Scientist\",\n  \"sessionDate\": \"2025-06-15\",\n  \"sessionStartTime\": \"2025-06-15T09:00:00Z\",\n  \"sessionEndTime\": \"2025-06-15T10:00:00Z\"\n\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/speakers",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"speakers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Speakers",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 34,\n  \"eventId\": 70,\n  \"speakerName\": \"Prof. Alan Turing\",\n  \"speakerBio\": \"Pioneer in theoretical computer science and artificial intelligence.\",\n  \"speakerTitle\": \"Lead Researcher, AI Division\",\n  \"sessionDate\": \"2025-06-15\",\n  \"sessionStartTime\": \"2025-06-15T09:00:00Z\",\n  \"sessionEndTime\": \"2025-06-15T10:00:00Z\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/speakers",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"speakers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Business Speaker Names",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/speakers",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"speakers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload Speakers Via JSON Or CSV",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/home/cis/Desktop/speakers.csv"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/1/speaker/upload",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"1",
+										"speaker",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Boost",
+					"item": [
+						{
+							"name": "Boost Event",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"eventId\": 9,\n    \"createdBy\": 35,\n    \"boostSlotId\": 4\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/events/boost",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"events",
+										"boost"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Boost Slots",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/boost-options",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"boost-options"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Ads",
+					"item": [
+						{
+							"name": "Create Business Ads",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Referer",
+										"value": "localhost:3000",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"businessId\": 1,\n    \"title\": \"Summer Sale Campaign\",\n    \"description\": \"Promoting our summer events on web and mobile platforms\",\n    \"status\": \"draft\",\n    \"assets\": [\n        {\n            \"platformId\": 1,\n            \"adSpaceId\": 1,\n            \"slotId\": 1,\n            \"assetType\": \"EVENT\",\n            \"mediaType\": \"image\",\n            \"ctaLink\": \"https://example.com/summer-sale\",\n            \"tags\": [\n                \"summer\",\n                \"sale\",\n                \"event\"\n            ],\n            \"mediaDesktop\": \"https://cdn.example.com/assets/banner-desktop.jpg\",\n            \"mediaTablet\": \"https://cdn.example.com/assets/banner-tablet.jpg\",\n            \"mediaMobile\": \"https://cdn.example.com/assets/banner-mobile.jpg\",\n            \"mediaVideo\": null\n        },\n        {\n            \"platformId\": 1,\n            \"adSpaceId\": 1,\n            \"slotId\": 2,\n            \"assetType\": \"JOB\",\n            \"mediaType\": \"image\",\n            \"ctaLink\": \"https://jobs.example.com/apply-now\",\n            \"tags\": [\n                \"hiring\",\n                \"careers\",\n                \"job-openings\"\n            ],\n            \"mediaDesktop\": \"https://cdn.example.com/assets/job-banner-desktop.jpg\",\n            \"mediaTablet\": \"https://cdn.example.com/assets/job-banner-tablet.jpg\",\n            \"mediaMobile\": \"https://cdn.example.com/assets/job-banner-mobile.jpg\",\n            \"mediaVideo\": null\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/ads",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"ads"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Fetch All Available Assets Slots",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/asset-slots",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"asset-slots"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Fetch Ad Spaces By Platform ID",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/1/ad-space",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"1",
+										"ad-space"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Event Media",
+					"item": [
+						{
+							"name": "Upload Image or Video",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": [
+												"/home/cis/Desktop/os1.jpeg",
+												"/home/cis/Desktop/os.jpeg"
+											]
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/upload/files",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"upload",
+										"files"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Save Event Media",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"primaryImage\": [\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": true\n        },\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false\n        },\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false\n        }\n    ],\n    \"galleryImage\": [\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false\n        },\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false\n        },\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false\n        }\n    ],\n    \"video\": [\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false,\n            \"thumbnailUrl\": \"https://cdn.example.com/thumb.jpg\"\n        },\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false,\n            \"thumbnailUrl\": \"https://cdn.example.com/thumb.jpg\"\n        },\n        {\n            \"eventId\": 1,\n            \"sourceType\": \"uploaded\",\n            \"url\": \"https://cdn.example.com/event1.jpg\",\n            \"mediaFormat\": \"jpg\",\n            \"altText\": \"Gallery Image\",\n            \"isPrimary\": false,\n            \"thumbnailUrl\": \"https://cdn.example.com/thumb.jpg\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/event/medias",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"event",
+										"medias"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Review Replies",
+					"item": [
+						{
+							"name": "Post Review Reply",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"reviewId\": 8,\n  \"businessId\":45,\n  \"comment\": \"We truly appreciate your feedback and look forward to seeing you again!\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/review/replies",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"review",
+										"replies"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Authentication",
+					"item": [
+						{
+							"name": "Login",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*"
+									},
+									{
+										"key": "accept-language",
+										"value": "en-US,en;q=0.9"
+									},
+									{
+										"key": "authorization",
+										"value": ""
+									},
+									{
+										"key": "content-type",
+										"value": "application/json"
+									},
+									{
+										"key": "origin",
+										"value": "http://dev-alb-151399832.us-east-1.elb.amazonaws.com:3003"
+									},
+									{
+										"key": "priority",
+										"value": "u=1, i"
+									},
+									{
+										"key": "referer",
+										"value": "http://dev-alb-151399832.us-east-1.elb.amazonaws.com:3003/"
+									},
+									{
+										"key": "sec-ch-ua",
+										"value": "\"XXXXXXXXXXXXX\""
+									},
+									{
+										"key": "sec-ch-ua-mobile",
+										"value": "?0"
+									},
+									{
+										"key": "sec-ch-ua-platform",
+										"value": "\"macOS\""
+									},
+									{
+										"key": "sec-fetch-dest",
+										"value": "empty"
+									},
+									{
+										"key": "sec-fetch-mode",
+										"value": "cors"
+									},
+									{
+										"key": "sec-fetch-site",
+										"value": "cross-site"
+									},
+									{
+										"key": "sec-fetch-storage-access",
+										"value": "active"
+									},
+									{
+										"key": "user-agent",
+										"value": "XXXXXXXXXXX"
+									},
+									{
+										"key": "Referer",
+										"value": "localhost:3000",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"devhahalolo06@gmail.com\",\n    \"password\": \"Developer@123\",\n    \"platformSlug\": \"theme1\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://dev2.vietlist.com/api/v1/auth/login",
+									"protocol": "https",
+									"host": [
+										"dev2",
+										"vietlist",
+										"com"
+									],
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Report Reasons",
+					"item": [
+						{
+							"name": "Report a Review",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"reviewId\": 7,\n  \"reason\": \"Misleading or False Information-Service details are inaccurate or misleading.\",\n  \"additionalNote\": \"This review contains inappropriate language and personal attacks.\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/reviews/report/reasons",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"reviews",
+										"report",
+										"reasons"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Platform",
+					"item": [
+						{
+							"name": "Fetch All Platforms",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/business/platform",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"business",
+										"platform"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "GENERAL USER",
+			"item": [
+				{
+					"name": "Events",
+					"item": [
+						{
+							"name": "Get All Events Based On Filtering & Sorting",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/events/discover?priceType=all&trendingPage=1&trendingLimit=4",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"events",
+										"discover"
+									],
+									"query": [
+										{
+											"key": "priceType",
+											"value": "all"
+										},
+										{
+											"key": "trendingPage",
+											"value": "1"
+										},
+										{
+											"key": "trendingLimit",
+											"value": "4"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Specific Event Details",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/events/1/details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"events",
+										"1",
+										"details"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Share Generated Event Link",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/events/1/share",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"events",
+										"1",
+										"share"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Bookings",
+					"item": [
+						{
+							"name": "Free Booking(No Payment)",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": 29,\n  \"ticketId\": 1,\n  \"quantity\": 1,\n  \"redeemPoints\": 0,\n  \"paymentMethod\": \"free\",\n  \"cardDetails\": null,\n  \"couponCode\": null,\n  \"giftCardCode\": null\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Booking Using Only Card Payment",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"userId\": 21,\n    \"ticketId\": 21,\n    \"quantity\": 1,\n    \"paymentMethod\": \"card\",\n    \"cardDetails\": {\n        \"cardNumber\": \"4242424242424242\",\n        \"expiryMonth\": \"12\",\n        \"expiryYear\": \"2026\",\n        \"cvv\": \"123\",\n        \"nameOnCard\": \"John Doe\"\n    }\n\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Booking Using Redeem Points + Coupon",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"userId\": 29,\n    \"ticketId\": 1,\n    \"quantity\": 1,\n    \"redeemPoints\": 50,\n    \"paymentMethod\": \"card\",\n    \"cardDetails\": {\n        \"cardNumber\": \"4242424242424242\",\n        \"expiryMonth\": \"12\",\n        \"expiryYear\": \"2026\",\n        \"cvv\": \"123\",\n        \"nameOnCard\": \"John Doe\"\n    },\n    \"couponCode\": \"SUMMER20\",\n    \"giftCardCode\": null\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Booking Using Card Payment with Full Options",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"userId\": 21,\n    \"ticketId\": 21,\n    \"quantity\": 1,\n    \"redeemPoints\": 10,\n    \"paymentMethod\": \"card\",\n    \"cardDetails\": {\n        \"cardNumber\": \"4242424242424242\",\n        \"expiryMonth\": \"12\",\n        \"expiryYear\": \"2026\",\n        \"cvv\": \"123\",\n        \"nameOnCard\": \"John Doe\"\n    },\n    \"couponCode\": \"CPNX9958P6Y2\",\n    \"giftCardCode\": \"GIFT2025\",\n    \"serviceId\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Venue Payment",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": 21,\n  \"ticketId\": 21,\n  \"quantity\": 1,\n  \"redeemPoints\": 0,\n  \"paymentMethod\": \"venue\",\n  \"cardDetails\": null,\n  \"couponCode\": null,\n  \"giftCardCode\": null\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Waiting List",
+					"item": [
+						{
+							"name": "Join Waiting List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"eventId\": 7\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/events/waiting-list",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"events",
+										"waiting-list"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reviews",
+					"item": [
+						{
+							"name": "Post a Review",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"eventId\": 1,\n  \"content\": \"Great networking opportunities and well-executed sessions. Highly recommended.\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/review",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"review"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Ads",
+					"item": [
+						{
+							"name": "Get User Ads based On Filters",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/ads?type=banner&location=homepage",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"ads"
+									],
+									"query": [
+										{
+											"key": "type",
+											"value": "banner"
+										},
+										{
+											"key": "location",
+											"value": "homepage"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Ratings",
+					"item": [
+						{
+							"name": "Submit A Rating For Event",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"eventId\": 1,\n    \"rating\": 3\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/event-rating",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"event-rating"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "WishList",
+					"item": [
+						{
+							"name": "Add Event To Wishlist",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"eventId\": 7\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/wishlist",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"wishlist"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Report Event",
+					"item": [
+						{
+							"name": "Report an Event",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"eventId\": 1,\n  \"reason\": \"Inappropriate content\",\n  \"additionalNote\": \"Contains offensive material\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/user/events/report",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"user",
+										"events",
+										"report"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "ADMIN",
+			"item": [
+				{
+					"name": "Events",
+					"item": [
+						{
+							"name": "Get Admin Events",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}api/v1/event-management/admin/events?page=1&limit=10&tab=ongoing&minDuration=2mins&maxDuration=800hrs&minPrice=20&maxPrice=30&search=smart&platform=1&eventNameSort=asc",
+									"host": [
+										"{{baseUrl}}api"
+									],
+									"path": [
+										"v1",
+										"event-management",
+										"admin",
+										"events"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "tab",
+											"value": "ongoing"
+										},
+										{
+											"key": "minDuration",
+											"value": "2mins"
+										},
+										{
+											"key": "maxDuration",
+											"value": "800hrs"
+										},
+										{
+											"key": "minPrice",
+											"value": "20"
+										},
+										{
+											"key": "maxPrice",
+											"value": "30"
+										},
+										{
+											"key": "search",
+											"value": "smart"
+										},
+										{
+											"key": "platform",
+											"value": "1"
+										},
+										{
+											"key": "eventNameSort",
+											"value": "asc"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Review",
+					"item": [
+						{
+							"name": "Delete Review By Id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/event-management/admin/review/3",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"event-management",
+										"admin",
+										"review",
+										"3"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Get Event Aggregate By ID",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/event-management/events/1/expanded",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"event-management",
+						"events",
+						"1",
+						"expanded"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

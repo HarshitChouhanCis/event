@@ -1,0 +1,21 @@
+{
+    "speakers": [
+      {
+        "speakerName": "Alice Johnson",
+        "speakerBio": "AI Researcher at DeepTech",
+        "speakerTitle": "Keynote Speaker",
+        "sessionDate": "2025-07-10",
+        "sessionStartTime": "2025-07-10T10:00:00Z",
+        "sessionEndTime": "2025-07-10T11:00:00Z"
+      },
+      {
+        "speakerName": "Bob Smith",
+        "speakerBio": "Founder of CodeLabs",
+        "speakerTitle": "Workshop Host",
+        "sessionDate": "2025-07-11",
+        "sessionStartTime": "2025-07-11T13:00:00Z",
+        "sessionEndTime": "2025-07-11T14:30:00Z"
+      }
+    ]
+  }
+  
